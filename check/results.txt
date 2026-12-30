@@ -1,0 +1,24 @@
+Output of our run on 30 December 2026 (Lean 4.36.0, Mathlib v4.36.0).
+
+$ ./check/run.sh --no-cache-get
+== 1. Lean: compile the file and print the axioms
+⚠ [18250/18252] Built ClosedSelections (27s)
+warning: ClosedSelections.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: ClosedSelections.lean:2170:0: 'ClosedSets.question_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ClosedSelections.lean:2171:0: 'ClosedSets.question_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ClosedSelections.lean:2172:0: 'ClosedSets.question_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ClosedSelections.lean:2173:0: 'ClosedSets.question_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ClosedSelections.lean:2174:0: 'ClosedSets.exists_not_zeroDimensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18251/18252] Ran ClosedSelections:irArts
+warning: ClosedSelections.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (18252 jobs).
+== 2. Lean's own kernel again, reading the compiled file (leanchecker-paranoid)
+accepted
+== 3. nanoda, an independent kernel written in Rust, on the exported proof
+Checked 20775 declarations with no errors
+The statements as nanoda reads them are in check/nanoda_statements.txt
+
+$ python3 check/definitions.py Chapter17.lean
+IsSelection: identical
+HasSelection: identical
+closedFamily: identical
